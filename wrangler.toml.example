@@ -1,0 +1,26 @@
+# Copied to wrangler.toml by `node bin/install.mjs`, which also fills in the database id. wrangler.toml is git-ignored.
+name = "alfred-lite"
+main = "src/index.ts"
+compatibility_date = "2026-10-01"
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
+
+# Every minute: reminders, then outreach (plan the day, send what's due, read replies, the evening review note).
+[triggers]
+crons = ["* * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "alfred-lite"
+database_id = "REPLACE_ME"
+migrations_dir = "migrations"
+
+# Workers AI (free allowance): reads each reply for a clear yes or no.
+[ai]
+binding = "AI"
+
+[vars]
+TIMEZONE = "America/New_York"
+WORKERS_AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+
+# Secrets (set by bin/install.mjs and bin/gmail-connect.mjs): CLAIM_CODE, ALFRED_API_TOKEN,
+# GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN

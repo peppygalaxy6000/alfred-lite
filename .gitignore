@@ -1,0 +1,12 @@
+node_modules
+.wrangler/
+wrangler.toml
+.dev.vars
+.claim-code
+.alfred-token
+*.log
+.DS_Store
+mac/build/
+# Everything about you: your CV, projects, goals and outreach plan. Never committed.
+me/
+client_secret*.json
